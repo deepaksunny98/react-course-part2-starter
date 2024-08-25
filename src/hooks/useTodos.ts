@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { CACHE_KEY_TODOS } from "../react-query/constant";
+import apiCall from "../react-query/services/apiClient";
+import APIClient from "../react-query/services/apiClient";
 
 export interface Todo {
 	id: number;
@@ -10,14 +12,11 @@ export interface Todo {
 }
 
 const useTodos = () => {
-	const FetchTodos = () =>
-		axios
-			.get<Todo[]>("https://jsonplaceholder.typicode.com/todos")
-			.then((res) => res.data);
+	const fetchTodos = new APIClient<Todo>("/todos");
 
 	return useQuery<Todo[], Error>({
 		queryKey: [CACHE_KEY_TODOS],
-		queryFn: FetchTodos,
+		queryFn: fetchTodos.getAll,
 		staleTime: 10 * 1000,
 	});
 };
