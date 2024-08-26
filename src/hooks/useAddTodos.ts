@@ -1,19 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Todo } from "./useTodos";
-import axios from "axios";
 import { CACHE_KEY_TODOS } from "../react-query/constant";
-import APIClient from "../react-query/services/apiClient";
+import { Todo } from "../react-query/services/todoService";
+import todoService from "../react-query/services/todoService";
 
 interface AddTodoContext {
 	previousTodos: Todo[];
 }
 
 const useAddTodos = (addTodo: () => void) => {
-	const apiClient1 = new APIClient<Todo>("/todos");
-
 	const queryClient = useQueryClient();
 	return useMutation<Todo, Error, Todo, AddTodoContext>({
-		mutationFn: apiClient1.post,
+		mutationFn: todoService.post,
 		onMutate: (newTodo: Todo) => {
 			const previousTodos =
 				queryClient.getQueryData<Todo[]>([CACHE_KEY_TODOS]) || [];
