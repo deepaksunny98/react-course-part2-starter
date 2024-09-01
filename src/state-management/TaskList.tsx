@@ -1,10 +1,9 @@
-import { useReducer, useState } from "react";
-import taskReducer from "./reducers/taskReducer";
+import { useContext } from "react";
+import TaskContext from "./context/tasksContext";
 
 const TaskList = () => {
 	// const [tasks, setTasks] = useState<Task[]>([]);
-
-	const [tasks, dispatch] = useReducer(taskReducer, []);
+	const { tasks, dispatch } = useContext(TaskContext);
 
 	return (
 		<>
