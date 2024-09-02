@@ -1,8 +1,9 @@
-import useAuth from "./useAuth";
+import useAuthStore from "./store";
 
 const LoginStatus = () => {
 	// const [user, setUser] = useState('');
-	const { user, dispatch } = useAuth();
+	// const { user, dispatch } = useAuth();
+	const { user, loginUser, logoutUser } = useAuthStore();
 
 	if (user)
 		return (
@@ -10,7 +11,8 @@ const LoginStatus = () => {
 				<div>
 					<span className='mx-2'>{user}</span>
 					<a
-						onClick={() => dispatch({ type: "LOGOUT" })}
+						// onClick={() => dispatch({ type: "LOGOUT" })}
+						onClick={() => logoutUser()}
 						href='#'
 					>
 						Logout
@@ -21,7 +23,8 @@ const LoginStatus = () => {
 	return (
 		<div>
 			<a
-				onClick={() => dispatch({ type: "LOGIN", user: "Deepak Sunny" })}
+				// onClick={() => dispatch({ type: "LOGIN", user: "Deepak Sunny" })}
+				onClick={() => loginUser("Deepak Nagaladinne Karanam")}
 				href='#'
 			>
 				Login
