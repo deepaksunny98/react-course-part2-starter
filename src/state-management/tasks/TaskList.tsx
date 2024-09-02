@@ -1,6 +1,7 @@
 import { useContext } from "react";
-import TaskContext from "./context/tasksContext";
-import useTasks from "./hooks/useTasks";
+import TaskContext from "./tasksContext";
+
+const useTasks = () => useContext(TaskContext);
 
 const TaskList = () => {
 	// const [tasks, setTasks] = useState<Task[]>([]);
