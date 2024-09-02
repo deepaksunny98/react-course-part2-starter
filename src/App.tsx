@@ -7,17 +7,15 @@ import NavBar from "./state-management/NavBar";
 import loginReducer from "./state-management/reducers/loginReducer";
 import taskReducer from "./state-management/reducers/taskReducer";
 import LoginProvider from "./state-management/LoginProvider";
+import TaskProvider from "./state-management/TaskProvider";
 
 function App() {
-	const [tasks, taskDispatch] = useReducer(taskReducer, []);
-	const [user, authDispatch] = useReducer(loginReducer, "");
-
 	return (
 		<LoginProvider>
-			<TaskContext.Provider value={{ tasks, dispatch: taskDispatch }}>
+			<TaskProvider>
 				<NavBar />
 				<HomePage />
-			</TaskContext.Provider>
+			</TaskProvider>
 		</LoginProvider>
 	);
 }
