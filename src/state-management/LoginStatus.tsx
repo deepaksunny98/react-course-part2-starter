@@ -1,9 +1,10 @@
-import { useReducer, useState } from "react";
+import { useContext, useReducer, useState } from "react";
 import loginReducer from "./reducers/loginReducer";
+import LoginContext from "./context/loginContext";
 
 const LoginStatus = () => {
 	// const [user, setUser] = useState('');
-	const [user, dispatch] = useReducer(loginReducer, "");
+	const { user, dispatch } = useContext(LoginContext);
 
 	if (user)
 		return (

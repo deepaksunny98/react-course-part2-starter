@@ -1,18 +1,22 @@
 import { useReducer } from "react";
 import "./App.css";
-import HomePage from "./state-management/HomePage";
-import LoginStatus from "./state-management/LoginStatus";
-import NavBar from "./state-management/NavBar";
-import taskReducer from "./state-management/reducers/taskReducer";
+import LoginContext from "./state-management/context/loginContext";
 import TaskContext from "./state-management/context/tasksContext";
+import HomePage from "./state-management/HomePage";
+import NavBar from "./state-management/NavBar";
+import loginReducer from "./state-management/reducers/loginReducer";
+import taskReducer from "./state-management/reducers/taskReducer";
 
 function App() {
-	const [tasks, dispatch] = useReducer(taskReducer, []);
+	const [tasks, taskDispatch] = useReducer(taskReducer, []);
+	const [user, authDispatch] = useReducer(loginReducer, "");
 
 	return (
-		<TaskContext.Provider value={{ tasks, dispatch }}>
-			<NavBar />
-			<HomePage />
+		<TaskContext.Provider value={{ tasks, dispatch: taskDispatch }}>
+			<LoginContext.Provider value={{ user, dispatch: authDispatch }}>
+				<NavBar />
+				<HomePage />
+			</LoginContext.Provider>
 		</TaskContext.Provider>
 	);
 }

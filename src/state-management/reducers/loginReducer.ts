@@ -6,7 +6,7 @@ interface LogoutAction {
 	type: "LOGOUT";
 }
 
-type AuthAction = LoginAction | LogoutAction;
+export type AuthAction = LoginAction | LogoutAction;
 const loginReducer = (credentials: string, action: AuthAction): string => {
 	if (action.type === "LOGIN") return action.user;
 	if (action.type === "LOGOUT") return "";
