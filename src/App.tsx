@@ -6,18 +6,19 @@ import HomePage from "./state-management/HomePage";
 import NavBar from "./state-management/NavBar";
 import loginReducer from "./state-management/reducers/loginReducer";
 import taskReducer from "./state-management/reducers/taskReducer";
+import LoginProvider from "./state-management/LoginProvider";
 
 function App() {
 	const [tasks, taskDispatch] = useReducer(taskReducer, []);
 	const [user, authDispatch] = useReducer(loginReducer, "");
 
 	return (
-		<TaskContext.Provider value={{ tasks, dispatch: taskDispatch }}>
-			<LoginContext.Provider value={{ user, dispatch: authDispatch }}>
+		<LoginProvider>
+			<TaskContext.Provider value={{ tasks, dispatch: taskDispatch }}>
 				<NavBar />
 				<HomePage />
-			</LoginContext.Provider>
-		</TaskContext.Provider>
+			</TaskContext.Provider>
+		</LoginProvider>
 	);
 }
 
