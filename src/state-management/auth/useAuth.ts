@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import LoginContext from "../context/loginContext";
+import LoginContext from "./loginContext";
 
 const useAuth = () => useContext(LoginContext);
 

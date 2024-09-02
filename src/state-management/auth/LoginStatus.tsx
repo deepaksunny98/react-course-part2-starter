@@ -1,7 +1,4 @@
-import { useContext, useReducer, useState } from "react";
-import loginReducer from "./reducers/loginReducer";
-import LoginContext from "./context/loginContext";
-import useAuth from "./hooks/useAuth";
+import useAuth from "./useAuth";
 
 const LoginStatus = () => {
 	// const [user, setUser] = useState('');
