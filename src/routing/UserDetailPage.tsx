@@ -1,5 +1,16 @@
+import { log } from "console";
+import { useLocation, useParams, useSearchParams } from "react-router-dom";
+
 const UserDetailPage = () => {
-  return <p>User</p>;
+	const params = useParams();
+	const [searchParams, setSearchParams] = useSearchParams();
+	const location = useLocation();
+	console.log(params);
+	console.log(searchParams.toString());
+	console.log(searchParams.get("Name"));
+	console.log(location);
+
+	return <p>User</p>;
 };
 
 export default UserDetailPage;
