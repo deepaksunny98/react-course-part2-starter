@@ -4,7 +4,7 @@ import NavBar from "./state-management/NavBar";
 import { TaskProvider } from "./state-management/tasks";
 import Counter from "./state-management/counter/Counter";
 import { RouterProvider } from "react-router-dom";
-import router from "./routing/router";
+import router from "./routing/routes";
 
 function App() {
 	return <RouterProvider router={router} />;
