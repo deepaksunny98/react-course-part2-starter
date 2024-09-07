@@ -7,6 +7,7 @@ import Layout from "./Layout";
 import MasterDetail from "./MasterDetail";
 import ErrorPage from "./ErrorPage";
 import LoginPage from "./LoginPage";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
 	{
@@ -16,12 +17,17 @@ const router = createBrowserRouter([
 		children: [
 			{ index: true, element: <HomePage /> },
 			{ path: "/login", element: <LoginPage /> },
+			{ path: "contact", element: <ContactPage /> },
+		],
+	},
+	{
+		element: <PrivateRoute />,
+		children: [
 			{
 				path: "users",
 				element: <MasterDetail />,
 				children: [{ path: ":id", element: <UserDetailPage /> }],
 			},
-			{ path: "contact", element: <ContactPage /> },
 		],
 	},
 ]);
